@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Queens Of Change Foundation</title>
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0b1020;
+      color:#f5f5f5;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.45);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    nav h2{
+      color:#ff4fa0;
+      font-size:1.7rem;
+      letter-spacing:1px;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#ff4fa0;
+    }
+   /* LOGO SECTION */
+
+   .logo-section{
+     display:flex;
+     flex-direction:column;
+   }
+
+   .tagline{
+    color:#d1d5db;
+    font-size:0.9rem;
+    margin-top:4px;
+    letter-spacing:1px;
+   }
+    /* HERO SECTION */
+    header{
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(5,10,30,0.75), rgba(5,10,30,0.85)),
+      url('https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=1400&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+      position:relative;
+    }
+
+    .hero{
+      max-width:850px;
+      animation:fadeIn 1.5s ease;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      margin-bottom:20px;
+      color:#ffffff;
+    }
+
+    .hero span{
+      color:#ff4fa0;
+    }
+
+    .hero p{
+      font-size:1.3rem;
+      line-height:1.7;
+      margin-bottom:35px;
+      color:#e5e7eb;
+    }
+
+    .btn{
+      padding:15px 35px;
+      border:none;
+      background:linear-gradient(135deg,#ff4fa0,#b026ff);
+      color:white;
+      border-radius:40px;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.4s;
+      text-decoration:none;
+      box-shadow:0 8px 20px rgba(255,79,160,0.3);
+    }
+
+    .btn:hover{
+      transform:translateY(-4px) scale(1.03);
+    }
+
+    /* ABOUT */
+    .about{
+      padding:100px 10%;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+      background:#111827;
+    }
+
+    .about-img{
+      position:relative;
+      overflow:hidden;
+      border-radius:25px;
+    }
+
+    .about-img img{
+      width:100%;
+      border-radius:25px;
+      transition:0.5s;
+      cursor:pointer;
+    }
+
+    .about-img:hover img{
+      transform:scale(1.08);
+    }
+
+    .about-text h2{
+      font-size:2.8rem;
+      margin-bottom:20px;
+      color:#ff4fa0;
+    }
+
+    .about-text p{
+      line-height:1.9;
+      color:#d1d5db;
+      margin-bottom:20px;
+    }
+
+    /* IMPACT SECTION */
+    .impact{
+      padding:100px 10%;
+      background:#0f172a;
+      text-align:center;
+    }
+
+    .impact h2{
+      font-size:2.8rem;
+      margin-bottom:60px;
+      color:#ff4fa0;
+    }
+
+    .impact-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .impact-card{
+      background:#1e293b;
+      padding:40px 25px;
+      border-radius:25px;
+      transition:0.4s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.3);
+      min-height:260px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+    }
+
+    .impact-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .impact-card h3{
+      font-size:2rem;
+      color:#ff4fa0;
+      margin-bottom:20px;
+    }
+
+    .impact-card p{
+      color:#d1d5db;
+      line-height:1.8;
+      font-size:1rem;
+    }
+
+    /* VOLUNTEER FORM */
+    .form-section{
+      padding:100px 10%;
+      background:#111827;
+    }
+
+    .form-section h2{
+      text-align:center;
+      font-size:2.8rem;
+      margin-bottom:50px;
+      color:#ff4fa0;
+    }
+
+    .form-container{
+      max-width:700px;
+      margin:auto;
+      background:#1e293b;
+      padding:40px;
+      border-radius:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    input, textarea, select{
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      background:#0f172a;
+      color:white;
+      font-size:1rem;
+      outline:none;
+    }
+
+    textarea{
+      resize:none;
+      height:140px;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#020617;
+      padding:40px 10%;
+      text-align:center;
+    }
+
+    footer h3{
+      margin-bottom:20px;
+      color:#ff4fa0;
+      font-size:1.8rem;
+    }
+
+    .social-icons{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      margin-bottom:20px;
+    }
+
+    .social-icons a{
+      width:50px;
+      height:50px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:50%;
+      background:#1e293b;
+      color:white;
+      font-size:1.3rem;
+      transition:0.4s;
+      text-decoration:none;
+    }
+
+    .social-icons a:hover{
+      background:#ff4fa0;
+      transform:translateY(-5px);
+    }
+
+    footer p{
+      color:#94a3b8;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:2.8rem;
+      }
+
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      nav ul{
+        display:none;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .hero h1{
+        font-size:2.2rem;
+      }
+
+      .hero p{
+        font-size:1rem;
+      }
+
+      .form-container{
+        padding:25px;
+      }
+    }
+/* DONATION POPUP */
+
+.donation-popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.75);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+  padding:20px;
+}
+
+.popup-content{
+  background:#1e293b;
+  width:100%;
+  max-width:500px;
+  padding:40px;
+  border-radius:25px;
+  position:relative;
+  animation:popupFade 0.4s ease;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.popup-content h2{
+  text-align:center;
+  margin-bottom:25px;
+  color:#ff4fa0;
+}
+
+.popup-content form{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.close-popup{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:2rem;
+  cursor:pointer;
+  color:white;
+}
+
+@keyframes popupFade{
+  from{
+    transform:scale(0.8);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+/* DONATE BUTTON SECTION */
+
+.donate-section{
+  padding:40px 10%;
+  background:#111827;
+  text-align:center;
+}
+
+.donate-section .btn{
+  font-size:1.1rem;
+  padding:16px 40px;
+}
+
+  </style>
+</head>
+<body>
+
+
+    <!-- NAVBAR -->
+<nav>
+
+  <div class="logo-section">
+    <h2>Queens Of Change</h2>
+    <p class="tagline">Her Strength. Her Story. Our Change.</p>
+  </div>
+
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#volunteer">Volunteer</a></li>
+    <li><a href="#" id="navDonateBtn">Donate</a></li>
+  </ul>
+
+</nav>
+  
+
+  <!-- HERO -->
+  <header>
+
+    <div class="hero">
+      <h1>Empowering <span>Women</span> <br> Creating Change</h1>
+
+      <p>
+        Queens Of Change Foundation is dedicated to uplifting women,
+        inspiring leadership, supporting education, and building stronger communities.
+      </p>
+
+      <a href="#volunteer" class="btn">Volunteer Now</a>
+    </div>
+
+  </header>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+
+    <div class="about-img">
+      <img src="https://img.magnific.com/premium-photo/back-view-group-women-holding-each-other-with-copy-space_926199-2253970.jpg?w=1060"
+      alt="Group of Women">
+    </div>
+
+    <div class="about-text">
+      <h2>About Our Foundation</h2>
+
+      <p>
+        Queens Of Change Foundation is a non-profit organization focused on empowering
+        women through education, leadership training, mentorship, and community support.
+      </p>
+
+      <p>
+        We believe every woman deserves opportunities to lead, grow,
+        and inspire positive transformation in society.
+      </p>
+
+      <a href="#volunteer" class="btn">Join The Mission</a>
+    </div>
+
+  </section>
+
+  <!-- IMPACT -->
+  <section class="impact" id="impact">
+
+    <h2>Our Impact</h2>
+
+    <div class="impact-container">
+
+      <div class="impact-card">
+        <h3>92%</h3>
+        <p>Women reported improved confidence and leadership skills.</p>
+      </div>
+
+      <div class="impact-card">
+        <h3>500+</h3>
+        <p>Young girls gained access to education and mentorship programs.</p>
+      </div>
+
+      <div class="impact-card">
+        <h3>700+</h3>
+        <p>Communities experienced increased participation in social initiatives.</p>
+      </div>
+
+      <div class="impact-card">
+        <h3>10K+</h3>
+        <p>Lives positively impacted through workshops and awareness campaigns.</p>
+      </div>
+      <div class="impact-card">
+      <h3>100000+</h3>
+      <p>Free sanitary pads distributed</p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- WHAT WE DO -->
+<section class="impact" id="impact">
+
+  <h2>What We Do</h2>
+
+  <div class="impact-container">
+
+    <div class="impact-card">
+      <h3>👩 Women Empowerment</h3>
+
+      <p>
+        Helping women gain confidence, leadership skills,
+        financial independence, career opportunities,
+        and access to resources for a better future.
+      </p>
+    </div>
+
+    <div class="impact-card">
+      <h3>📚 Health Education</h3>
+
+      <p>
+        Challenging stigma through education on menstrual health,
+        hygiene awareness, reproductive rights,
+        and overall well-being for women and girls.
+      </p>
+    </div>
+
+    <div class="impact-card">
+      <h3>🌍 Community Support</h3>
+
+      <p>
+        Organizing awareness drives, social campaigns,
+        workshops, mentorship programs,
+        and community development initiatives.
+      </p>
+    </div>
+
+  </div>
+
+<!-- DONATE SECTION -->
+<section class="donate-section">
+
+  <h2 style="margin-bottom:25px; color:#ff4fa0;">
+    Support Our Mission
+  </h2>
+
+  <a href="javascript:void(0)" class="btn" id="donateBtn">
+    Donate Now
+  </a>
+
+</section>
+
+  <!-- VOLUNTEER FORM -->
+  <section class="form-section" id="volunteer">
+
+    <h2>Volunteer With Us</h2>
+
+    <div class="form-container">
+
+      <form id="volunteerForm">
+
+        <input type="text" placeholder="Full Name" required>
+
+        <input type="email" placeholder="Email Address" required>
+
+        <select required>
+          <option value="">Select Area of Interest</option>
+          <option>Women Empowerment</option>
+          <option>Education Support</option>
+          <option>Community Outreach</option>
+          <option>Social Media & Marketing</option>
+          <option>Event Management</option>
+        </select>
+
+        <textarea placeholder="Your Message"></textarea>
+
+        <button type="submit" class="btn">Submit Details</button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <h3>Follow Us On</h3>
+
+    <div class="social-icons">
+
+      <a href="#"><i class="fab fa-instagram"></i></a>
+
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+      <a href="#"><i class="fab fa-x-twitter"></i></a>
+
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+      <a href="#"><i class="fab fa-youtube"></i></a>
+
+    </div>
+
+    <p>© 2026 Queens Of Change Foundation | All Rights Reserved</p>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+  // VOLUNTEER FORM
+  const form = document.getElementById("volunteerForm");
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    alert("Thank you for volunteering with Queens Of Change Foundation!");
+
+    form.reset();
+  });
+
+  // DONATION POPUP
+  const donateBtn = document.getElementById("donateBtn");
+  const navDonateBtn = document.getElementById("navDonateBtn");
+  const donationPopup = document.getElementById("donationPopup");
+  const closePopup = document.getElementById("closePopup");
+  const donationForm = document.getElementById("donationForm");
+
+  // OPEN POPUP FROM BUTTON
+  donateBtn.addEventListener("click", function(){
+    donationPopup.style.display = "flex";
+  });
+
+  // OPEN POPUP FROM NAVBAR
+  navDonateBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    donationPopup.style.display = "flex";
+  });
+
+  // CLOSE POPUP
+  closePopup.addEventListener("click", function(){
+    donationPopup.style.display = "none";
+  });
+
+  // CLOSE OUTSIDE
+  window.addEventListener("click", function(e){
+    if(e.target === donationPopup){
+      donationPopup.style.display = "none";
+    }
+  });
+
+  // DONATION FORM SUBMIT
+  donationForm.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    alert("Thank you for your donation and support!");
+
+    donationForm.reset();
+
+    donationPopup.style.display = "none";
+  });
+
+});
+
+</script>
+
+  <!-- DONATION POPUP -->
+
+<div class="donation-popup" id="donationPopup">
+
+  <div class="popup-content">
+
+    <span class="close-popup" id="closePopup">&times;</span>
+
+    <h2>Support Our Mission</h2>
+
+    <form id="donationForm">
+
+      <input type="text" placeholder="Full Name" required>
+
+      <input type="email" placeholder="Email Address" required>
+
+      <input type="number" placeholder="Donation Amount ($)" required>
+
+      <select required>
+        <option value="">Choose Payment Method</option>
+        <option>Credit Card</option>
+        <option>UPI</option>
+        <option>PayPal</option>
+        <option>Bank Transfer</option>
+      </select>
+
+      <textarea placeholder="Message (Optional)"></textarea>
+
+      <button type="submit" class="btn">Donate Securely</button>
+
+    </form>
+
+  </div>
+
+</div>
+
+</body>
+</html>
+
